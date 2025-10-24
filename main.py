@@ -4,7 +4,7 @@ import time
 
 class BattleshipGame:
     def __init__(self):
-        self.board_size = 10
+        self.board_size = 7
         self.player_board = [[' ' for _ in range(self.board_size)] for _ in range(self.board_size)]
         self.computer_board = [[' ' for _ in range(self.board_size)] for _ in range(self.board_size)]
         self.computer_view = [[' ' for _ in range(self.board_size)] for _ in range(self.board_size)]
@@ -30,7 +30,8 @@ class BattleshipGame:
         self.clear_screen()
         print("\n" + "=" * 50)
         print("        당신의 보드                상대방의 보드")
-        print("   A B C D E F G H I J         A B C D E F G H I J")
+        header = " ".join(chr(ord('A') + i) for i in range(self.board_size))
+        print(f"   {header}         {header}")
 
         for i in range(self.board_size):
             player_row = f"{i} |"
@@ -106,7 +107,9 @@ class BattleshipGame:
                 row = int(coord[1:])
 
                 if row < 0 or row >= self.board_size or col < 0 or col >= self.board_size:
-                    print(f"좌표는 A0-J9 사이여야 합니다.")
+                    max_col = chr(ord('A') + self.board_size - 1)
+                    max_row = self.board_size - 1
+                    print(f"좌표는 A0-{max_col}{max_row} 사이여야 합니다.")
                     continue
 
                 if self.computer_view[row][col] != ' ':
